@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Estadísticas deportivas: varianza y tamaño muestral | Diego Serrano</title>
+  <meta name="description" content="Guía metodológica para leer resultados deportivos a lo largo de una temporada completa: varianza a corto plazo, tamaño muestral e indicadores contextuales.">
+  <meta name="robots" content="index, follow">
+  <meta name="author" content="Diego Serrano">
+  <link rel="canonical" href="https://diegoserrano-es62.github.io/">
+  <style>
+    :root {
+      --marfil: #f8f6f2;
+      --blanco: #ffffff;
+      --granate: #5b1f2b;
+      --oro: #a6721c;
+      --tinta: #1f1d1b;
+      --piedra: #574e4a;
+      --filete: #ddd2c8;
+      --velo: #f2ebe7;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--marfil);
+      color: var(--tinta);
+      font-family: Calibri, "Segoe UI", Arial, sans-serif;
+      font-size: 16px;
+      line-height: 1.72;
+    }
+    .dep-marco-top {
+      background: var(--blanco);
+      border-bottom: 3px double var(--granate);
+      padding: 1.6rem 1.25rem 1.35rem;
+    }
+    .dep-top-inner {
+      max-width: 820px;
+      margin: 0 auto;
+      text-align: center;
+    }
+    .dep-sello {
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--oro);
+      margin-bottom: 0.35rem;
+    }
+    .dep-titulo-sitio {
+      font-family: Garamond, "Times New Roman", serif;
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: var(--granate);
+      letter-spacing: 0.03em;
+    }
+    .dep-sub-top {
+      margin-top: 0.28rem;
+      font-size: 0.85rem;
+      color: var(--piedra);
+    }
+    main.dep-contenedor {
+      max-width: 820px;
+      margin: 1.9rem auto 2.6rem;
+      padding: 0 1.25rem;
+    }
+    article.dep-papel {
+      background: var(--blanco);
+      border: 1px solid var(--filete);
+      padding: 2.15rem 2.3rem;
+    }
+    @media (max-width: 640px) {
+      article.dep-papel {
+        padding: 1.4rem 1.1rem;
+      }
+    }
+    h1, h2, h3 {
+      font-family: Garamond, "Times New Roman", serif;
+      color: var(--granate);
+    }
+    h1 {
+      margin: 0 0 1rem;
+      font-size: 2rem;
+      line-height: 1.22;
+    }
+    h2 {
+      margin: 1.9rem 0 0.7rem;
+      font-size: 1.38rem;
+      border-bottom: 1px solid var(--filete);
+      padding-bottom: 0.3rem;
+    }
+    .dep-cinta {
+      background: var(--velo);
+      border-top: 3px solid var(--oro);
+      border-bottom: 1px solid var(--filete);
+      padding: 1rem 1.2rem;
+      margin: 1.15rem 0 1.55rem;
+      font-size: 0.96rem;
+    }
+    dl.dep-indicadores {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+      gap: 0.95rem;
+      margin: 1.2rem 0 1.6rem;
+      padding: 0;
+    }
+    .dep-item {
+      border: 1px solid var(--filete);
+      border-left: 4px solid var(--granate);
+      background: #fcfaf7;
+      padding: 0.9rem 1.05rem;
+    }
+    .dep-item dt {
+      font-family: Garamond, "Times New Roman", serif;
+      font-size: 1.08rem;
+      font-weight: 700;
+      color: var(--granate);
+      margin-bottom: 0.3rem;
+    }
+    .dep-item dd {
+      margin: 0;
+      font-size: 0.92rem;
+      color: var(--piedra);
+    }
+    .dep-protocolo {
+      background: #faf6f2;
+      border: 1px solid var(--filete);
+      padding: 1.05rem 1.3rem;
+      margin: 1.2rem 0 1.5rem;
+    }
+    .dep-protocolo ul {
+      margin: 0.45rem 0 0;
+      padding-left: 1.2rem;
+      list-style-type: square;
+    }
+    .dep-protocolo li {
+      margin-bottom: 0.48rem;
+    }
+    .dep-autor {
+      margin-top: 2rem;
+      padding: 1.1rem 1.25rem;
+      background: var(--velo);
+      border-left: 4px solid var(--oro);
+      font-size: 0.93rem;
+      color: var(--piedra);
+    }
+    footer.dep-pie {
+      max-width: 820px;
+      margin: 0 auto 2.4rem;
+      padding: 0 1.25rem;
+      font-size: 0.84rem;
+      color: var(--piedra);
+      text-align: center;
+    }
+    a {
+      color: var(--granate);
+      font-weight: 700;
+    }
+  </style>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Estadísticas deportivas: cómo entender la varianza y el tamaño muestral a lo largo de una temporada",
+    "description": "Guía metodológica para distinguir las fluctuaciones breves de las tendencias estables al analizar campeonatos deportivos durante una temporada completa.",
+    "inLanguage": "es-ES",
+    "datePublished": "2026-12-05",
+    "dateModified": "2026-12-05",
+    "author": {
+      "@type": "Person",
+      "name": "Diego Serrano",
+      "jobTitle": "Redactor independiente en análisis deportivo, probabilidades y cultura de juegos de estrategia",
+      "homeLocation": {
+        "@type": "Place",
+        "name": "Sevilla, España"
+      }
+    }
+  }
+  </script>
+</head>
+<body>
+  <header class="dep-marco-top">
+    <div class="dep-top-inner">
+      <div class="dep-sello">Cuaderno de análisis deportivo</div>
+      <div class="dep-titulo-sitio">Diego Serrano | Datos y contexto competitivo</div>
+      <div class="dep-sub-top">Sevilla, Andalucía, España | Publicado el 2026-12-05</div>
+    </div>
+  </header>
+
+  <main class="dep-contenedor">
+    <article class="dep-papel">
+      <h1>Estadísticas deportivas: cómo entender la varianza y el tamaño muestral a lo largo de una temporada</h1>
+
+      <div class="dep-cinta">
+        <strong>Clave metodológica:</strong> en deportes de puntuación reducida, una racha de cuatro o cinco encuentros contiene un peso elevado de azar. Evaluar con rigor el rendimiento real de un equipo exige observar muestras amplias y separar el resultado puntual del juego producido.
+      </div>
+
+      <p>En Sevilla y en cualquier ciudad española con afición intensa por el fútbol y el baloncesto, los debates del lunes suelen resumir la solidez de un club a partir de sus dos últimos marcadores. Sin embargo, cuando un partido se decide por un único tanto, un balón al poste o una expulsión temprana, la tabla clasificatoria a corto plazo mezcla inevitablemente el nivel estructural del equipo con episodios fortuitos.</p>
+
+      <p>Distinguir entre tendencia y ruido estadístico no requiere modelos sofisticados ni programas complejos. Basta con aplicar principios básicos de estadística descriptiva y mantener la misma libreta de seguimiento desde septiembre hasta mayo.</p>
+
+      <h2>1. Por qué las muestras pequeñas distorsionan cualquier lectura deportiva</h2>
+      <p>En estadística, la dispersión natural de una serie desciende de forma gradual conforme crece el número de observaciones registradas. Los materiales divulgativos y metodológicos del <a href="https://www.ine.es/" rel="noopener noreferrer">Instituto Nacional de Estadística (INE)</a> ilustran con claridad por qué una media o una proporción calculadas sobre pocos casos arrastran un margen de error considerable. Extraer conclusiones definitivas tras cinco jornadas equivale a confundir variabilidad temporal con un cambio real de nivel.</p>
+      <p>Además, las estadísticas deportivas federadas y la organización de competiciones oficiales publicadas por el <a href="https://www.csd.gob.es/" rel="noopener noreferrer">Consejo Superior de Deportes (CSD)</a> muestran cuán distintos son los calendarios, los volúmenes de licencias y el número de partidos disputados según la disciplina. Comparar porcentajes de victoria entre deportes con treinta jornadas frente a otros con diez encuentros sin ponderar la muestra introduce sesgos evidentes desde el primer cálculo.</p>
+
+      <h2>2. Cuatro referencias estables para leer una clasificación</h2>
+      <dl class="dep-indicadores">
+        <div class="dep-item">
+          <dt>Umbral mínimo de observación</dt>
+          <dd>Esperar al menos quince o veinte partidos antes de contrastar el rendimiento real con la posición en la tabla, y revisar bloques completos de diez jornadas.</dd>
+        </div>
+        <div class="dep-item">
+          <dt>Calendario, descansos y viajes</dt>
+          <dd>Separar siempre los compromisos en casa de los desplazamientos, anotando cuántos días de recuperación separan un partido europeo o copero del duelo liguero.</dd>
+        </div>
+        <div class="dep-item">
+          <dt>Volumen de juego frente al marcador</dt>
+          <dd>Combinar ocasiones claras generadas y concedidas, faltas, tiros libres y balón parado para detectar rachas sostenidas únicamente por eficacia puntual.</dd>
+        </div>
+        <div class="dep-item">
+          <dt>Mediana y partidos extremos</dt>
+          <dd>Comprobar si una goleada aislada frente a un rival en inferioridad numérica infla artificialmente la media anotadora durante varias semanas seguidas.</dd>
+        </div>
+      </dl>
+
+      <h2>3. Cómo mantener un registro sobrio durante nueve meses</h2>
+      <p>Quien desee seguir una liga española con serenidad y criterio propio puede aplicar tres reglas sencillas en una hoja de cálculo o un cuaderno físico:</p>
+      <div class="dep-protocolo">
+        <ul>
+          <li>Fijar antes del inicio del curso tres indicadores observables que no cambien cada semana, como la solidez defensiva a balón parado, las rotaciones del banquillo y el rendimiento fuera de casa.</li>
+          <li>Registrar sin excepciones tanto los partidos que confirman nuestra impresión inicial como aquellos que la contradicen, evitando recortar la memoria a los momentos llamativos.</li>
+          <li>Evaluar los resultados en cortes de diez jornadas, anotando la exigencia real de los rivales enfrentados en cada tramo y las bajas prolongadas por lesión.</li>
+        </ul>
+      </div>
+      <p>Al releer esas anotaciones en primavera se comprueba que el análisis pausado ofrece una visión mucho más justa del deporte colectivo que los titulares apresurados de cada fin de semana.</p>
+
+      <section class="dep-autor">
+        <strong>Sobre Diego Serrano:</strong> redactor independiente con base en Sevilla (Andalucía, España). Publica apuntes documentales sobre estadísticas deportivas, probabilidades, historia de los juegos tradicionales en España y marco público de prevención. Contenido estrictamente informativo, sin pronósticos comerciales ni asesoramiento financiero.
+      </section>
+    </article>
+  </main>
+
+  <footer class="dep-pie">
+    Diego Serrano | Sevilla, España | Apuntes independientes sobre estadística deportiva y tamaño muestral (2026-12-05)
+  </footer>
+</body>
+</html>
