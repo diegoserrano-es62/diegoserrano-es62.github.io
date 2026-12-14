@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Media frente a mediana y valores extremos en la lectura de estadísticas deportivas de temporada | Diego Serrano</title>
+  <meta name="description" content="Guía práctica para distinguir media aritmética, mediana y partidos atípicos al leer estadísticas deportivas de temporada en España sin distorsiones.">
+  <meta name="robots" content="index, follow">
+  <meta name="author" content="Diego Serrano">
+  <link rel="canonical" href="https://diegoserrano-es62.github.io/notes/media-mediana-valores-extremos-estadisticas-deportivas.html">
+  <style>
+    :root {
+      --marfil: #f8f6f2;
+      --blanco: #ffffff;
+      --granate: #5b1f2b;
+      --oro: #a6721c;
+      --tinta: #1f1d1b;
+      --piedra: #574e4a;
+      --filete: #ddd2c8;
+      --velo: #f2ebe7;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--marfil);
+      color: var(--tinta);
+      font-family: Calibri, "Segoe UI", Arial, sans-serif;
+      font-size: 16px;
+      line-height: 1.72;
+    }
+    .dep-marco-top {
+      background: var(--blanco);
+      border-bottom: 3px double var(--granate);
+      padding: 1.45rem 1.25rem 1.25rem;
+    }
+    .dep-top-inner {
+      max-width: 820px;
+      margin: 0 auto;
+      text-align: center;
+    }
+    .dep-sello {
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--oro);
+      margin-bottom: 0.35rem;
+    }
+    .dep-titulo-sitio {
+      font-family: Garamond, "Times New Roman", serif;
+      font-size: 1.32rem;
+      font-weight: 700;
+      color: var(--granate);
+      letter-spacing: 0.03em;
+      text-decoration: none;
+    }
+    .dep-sub-top {
+      margin-top: 0.3rem;
+      font-size: 0.85rem;
+      color: var(--piedra);
+    }
+    main.dep-contenedor {
+      max-width: 820px;
+      margin: 1.9rem auto 2.6rem;
+      padding: 0 1.25rem;
+    }
+    article.dep-papel {
+      background: var(--blanco);
+      border: 1px solid var(--filete);
+      padding: 2.15rem 2.3rem;
+    }
+    @media (max-width: 640px) {
+      article.dep-papel {
+        padding: 1.4rem 1.1rem;
+      }
+    }
+    h1, h2, h3 {
+      font-family: Garamond, "Times New Roman", serif;
+      color: var(--granate);
+    }
+    h1 {
+      margin: 0 0 1rem;
+      font-size: 1.95rem;
+      line-height: 1.22;
+    }
+    h2 {
+      margin: 1.9rem 0 0.7rem;
+      font-size: 1.36rem;
+      border-bottom: 1px solid var(--filete);
+      padding-bottom: 0.3rem;
+    }
+    .dep-cinta {
+      background: var(--velo);
+      border-top: 3px solid var(--oro);
+      border-bottom: 1px solid var(--filete);
+      padding: 1rem 1.2rem;
+      margin: 1.15rem 0 1.55rem;
+      font-size: 0.96rem;
+    }
+    table.dep-tabla {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 1.2rem 0 1.6rem;
+      font-size: 0.92rem;
+    }
+    table.dep-tabla th,
+    table.dep-tabla td {
+      border: 1px solid var(--filete);
+      padding: 0.62rem 0.75rem;
+      text-align: left;
+      vertical-align: top;
+    }
+    table.dep-tabla th {
+      background: var(--velo);
+      color: var(--granate);
+    }
+    .dep-protocolo {
+      background: #faf6f2;
+      border: 1px solid var(--filete);
+      padding: 1.05rem 1.3rem;
+      margin: 1.2rem 0 1.5rem;
+    }
+    .dep-protocolo ul {
+      margin: 0.45rem 0 0;
+      padding-left: 1.2rem;
+      list-style-type: square;
+    }
+    .dep-protocolo li {
+      margin-bottom: 0.48rem;
+    }
+    .dep-autor {
+      margin-top: 2rem;
+      padding: 1.1rem 1.25rem;
+      background: var(--velo);
+      border-left: 4px solid var(--oro);
+      font-size: 0.93rem;
+      color: var(--piedra);
+    }
+    footer.dep-pie {
+      max-width: 820px;
+      margin: 0 auto 2.4rem;
+      padding: 0 1.25rem;
+      font-size: 0.84rem;
+      color: var(--piedra);
+      text-align: center;
+    }
+    a {
+      color: var(--granate);
+      font-weight: 700;
+    }
+  </style>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Media frente a mediana y valores extremos en la lectura de estadísticas deportivas de temporada",
+    "description": "Guía práctica para distinguir media aritmética, mediana y partidos atípicos al leer estadísticas deportivas de temporada en España sin distorsiones.",
+    "inLanguage": "es-ES",
+    "datePublished": "2026-12-14",
+    "dateModified": "2026-12-14",
+    "author": {
+      "@type": "Person",
+      "name": "Diego Serrano",
+      "jobTitle": "Redactor independiente en análisis deportivo, probabilidades y cultura de juegos de estrategia",
+      "homeLocation": {
+        "@type": "Place",
+        "name": "Sevilla, España"
+      }
+    }
+  }
+  </script>
+</head>
+<body>
+  <header class="dep-marco-top">
+    <div class="dep-top-inner">
+      <div class="dep-sello">Cuaderno de análisis deportivo | Apunte #02</div>
+      <a class="dep-titulo-sitio" href="/">Diego Serrano | Datos y contexto competitivo</a>
+      <div class="dep-sub-top">Sevilla, Andalucía, España | Publicado el 2026-12-14 | <a href="/">Volver a la portada</a></div>
+    </div>
+  </header>
+
+  <main class="dep-contenedor">
+    <article class="dep-papel">
+      <h1>Media frente a mediana y valores extremos en la lectura de estadísticas deportivas de temporada</h1>
+
+      <div class="dep-cinta">
+        <strong>Idea principal:</strong> la media aritmética resume en un solo número toda una serie de partidos, pero basta una goleada inusual o una prórroga con marcador elevado para desplazarla durante meses. Contrastarla siempre con la mediana y con la dispersión evita confundir un encuentro excepcional con un patrón habitual.
+      </div>
+
+      <p>Al consultar el resumen estadístico de un campeonato español a mitad de curso, casi todos los cuadros destacan promedios simples: goles anotados por jornada, puntos encajados por partido o rebotes capturados por choque. La media aritmética es cómoda y fácil de calcular, pero tiene una debilidad bien conocida en estadística descriptiva: reacciona con fuerza ante cualquier valor extremo.</p>
+
+      <p>Pensemos en un equipo de fútbol que en diez jornadas marca la secuencia siguiente: 0, 1, 1, 1, 1, 1, 1, 2, 2 y 6 tantos. La media resulta exactamente de 1,6 goles por encuentro, una cifra que invita a imaginar un ataque muy regular. Sin embargo, al ordenar los diez registros de menor a mayor, la mediana es de 1 gol, y en siete de las diez jornadas el conjunto no superó ese umbral. Un único choque atípico frente a un adversario con dos expulsados alteró la fotografía completa del primer trimestre.</p>
+
+      <h2>1. Por qué la mediana corrige el peso de los marcadores atípicos</h2>
+      <p>Los materiales divulgativos de estadística descriptiva del <a href="https://www.ine.es/" rel="noopener noreferrer">Instituto Nacional de Estadística (INE)</a> explican con claridad por qué las distribuciones asimétricas requieren observar varias medidas de posición a la vez. Cuando los datos se agrupan en torno a valores bajos y solo de vez en cuando aparecen registros muy altos, la media se desplaza hacia la cola larga mientras que la mediana señala el punto central real donde la mitad de los partidos queda por debajo y la otra mitad por encima.</p>
+      <p>Esta diferencia cobra todavía más relevancia al comparar disciplinas muy distintas dentro del deporte federado que recopila el <a href="https://www.csd.gob.es/" rel="noopener noreferrer">Consejo Superior de Deportes (CSD)</a>. En deportes de baja anotación como el fútbol o el hockey sobre hierba, un solo marcador abultado distorsiona la media durante diez o quince jornadas. En cambio, en deportes de puntuación elevada como el baloncesto o el balonmano, las prórrogas y los finales con faltas tácticas también introducen saltos artificiales si no se normalizan los datos por posesión o por tiempo reglamentario.</p>
+
+      <h2>2. Comparativa práctica entre tres medidas de resumen</h2>
+      <table class="dep-tabla">
+        <thead>
+          <tr>
+            <th>Indicador</th>
+            <th>Qué describe mejor</th>
+            <th>Sensibilidad a valores extremos</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Media aritmética</td>
+            <td>Volumen total acumulado dividido entre el número de jornadas</td>
+            <td>Alta: un 6-0 o una prórroga duplican su peso relativo en series breves</td>
+          </tr>
+          <tr>
+            <td>Mediana</td>
+            <td>Rendimiento típico en una jornada ordinaria de campeonato</td>
+            <td>Baja: permanece estable aunque aparezca un resultado muy inusual</td>
+          </tr>
+          <tr>
+            <td>Rango intercuartílico</td>
+            <td>Franja donde se concentra la mitad central de los partidos</td>
+            <td>Muy baja: muestra si un equipo es constante o irregular sin ruido extremo</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h2>3. Cuatro comprobaciones sencillas antes de citar un promedio</h2>
+      <p>Para leer tablas de temporada con calma y rigor desde el cuaderno propio, basta aplicar cuatro filtros elementales cada vez que llame la atención un promedio elevado o inusualmente bajo:</p>
+      <div class="dep-protocolo">
+        <ul>
+          <li>Calcular la mediana junto a la media: cuando ambas difieren de forma apreciable, existe casi siempre uno o dos partidos extremos que conviene revisar aparte.</li>
+          <li>Anotar los incidentes de reglamento que rompieron el guion normal, como expulsiones tempranas, penaltis múltiples, lesiones en el primer cuarto o tiempos extra.</li>
+          <li>Separar los datos de casa y de visitante antes de promediar, porque algunos conjuntos combinan marcadores muy cerrados a domicilio con partidos abiertos en su feudo.</li>
+          <li>Observar también la frecuencia de partidos sin anotar o por debajo de un umbral básico, ya que revela la regularidad competitiva mejor que el total acumulado.</li>
+        </ul>
+      </div>
+      <p>Mirar las estadísticas de temporada con este doble enfoque devuelve proporción al análisis. Ni una tarde brillante convierte de repente a una plantilla en imparable, ni una derrota abultada en condiciones excepcionales borra meses de solidez cotidiana.</p>
+
+      <section class="dep-autor">
+        <strong>Sobre Diego Serrano:</strong> redactor independiente con base en Sevilla (Andalucía, España). Publica apuntes documentales sobre estadísticas deportivas, probabilidades, historia de los juegos tradicionales y marco público de prevención. Puede consultar la nota introductoria sobre varianza y tamaño muestral en la <a href="/">portada del cuaderno</a>.
+      </section>
+    </article>
+  </main>
+
+  <footer class="dep-pie">
+    Diego Serrano | Sevilla, España | <a href="/">Inicio</a> | 2026-12-14
+  </footer>
+</body>
+</html>
